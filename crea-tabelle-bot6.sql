@@ -18,6 +18,7 @@ BEGIN
     CREATE TABLE [bot6].[bot6_trades] (
         [Id]               nvarchar(36)    NOT NULL,
         [Symbol]           nvarchar(50)    NULL,
+        [NomeTitolo]       nvarchar(200)   NULL,
         [OpenTime]         datetime2       NOT NULL,
         [CloseTime]        datetime2       NULL,
         [EntryPrice]       decimal(38, 18) NOT NULL,
@@ -46,6 +47,7 @@ BEGIN
     CREATE TABLE [bot6].[bot6_signals] (
         [Id]                 bigint IDENTITY(1,1) NOT NULL,
         [Symbol]             nvarchar(50)    NOT NULL,
+        [NomeTitolo]       nvarchar(200)   NULL,
         [Strategy]           nvarchar(200)   NULL,   -- StrategyName, es. Position Trading (Trend EMA50/200 + Pullback)
         [Signal]             nvarchar(200)   NULL,   -- testo del segnale, es. BUY
         [IsLong]             bit             NOT NULL,
@@ -115,6 +117,7 @@ BEGIN
         [Id]               bigint IDENTITY(1,1) NOT NULL,
         [TradeId]          nvarchar(36)    NOT NULL, -- "ID" = bot6.bot6_trades.Id
         [Symbol]           nvarchar(50)    NULL,     -- "Simbolo"
+        [NomeTitolo]       nvarchar(200)   NULL,
         [Strategy]         nvarchar(200)   NULL,     -- "Strategia"
         [IsLong]           bit             NOT NULL, -- "Direzione": 1 = LONG, 0 = SHORT
         [StopLoss]         decimal(38, 18) NULL,     -- "Stop Loss"
